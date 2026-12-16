@@ -1,43 +1,38 @@
 # axiomcura.github.io
 
-Personal portfolio website for Erik Serrano.
+Personal website for Erik Serrano, built with HTML, TypeScript and Tailwind CSS and served by GitHub Pages.
 
-## How to Update Content
+## Update content
 
-Most site content is managed in [`data/site.json`](data/site.json):
+Edit [`data/site.json`](data/site.json) and push. No build is needed for content changes.
 
-- `profile`: name, title, institution, location, short summary, portrait, and CV link
-- `about`: biography paragraphs and quick facts
-- `focusAreas`: current research themes
-- `software`: software projects, logos, descriptions, and links
-- `publications`: publication titles, authors, venues, and URLs
-- `skills`: technical skill groups
-- `education`: degree history
-- `contact`: contact text and links
+- `profile`: headline, introduction, portrait and CV link
+- `works`: the papers in the work gallery. Authors are written `Family, Given`; citations are generated from these fields
+- `toolkit`: the "Which tool fits your data?" list. `work` is the `id` of an entry in `works`
+- `gallery`: pictures with captions and alternative text
+- `about`, `focusAreas`, `skills`, `education`, `contact`
 
-After editing the JSON file, run the site from a local server so the browser can load `data/site.json`.
+Section headings and the search and social media description are in [`index.html`](index.html).
 
-## Local Development
+## Change the design
+
+Install [Node.js](https://nodejs.org) once, then:
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run build
 ```
 
-Then open:
+The build checks `data/site.json`, then compiles `src/` into `dist/`. **Commit `dist/`**: GitHub Pages serves it as is and does not run the build.
 
-```text
-http://127.0.0.1:8000
+- [`src/styles.css`](src/styles.css): colors, typography and animations
+- [`src/main.ts`](src/main.ts): page sections, dialogs and interactions
+- [`src/plate.ts`](src/plate.ts): the animated well plate
+
+## Preview locally
+
+```bash
+npm run serve
 ```
 
-## Files
-
-- [`index.html`](index.html): semantic page structure
-- [`styles.css`](styles.css): responsive blue professional theme
-- [`script.js`](script.js): renders the site from `data/site.json`
-- [`data/site.json`](data/site.json): editable portfolio content
-- [`images/`](images): profile image and software logos
-- [`documents/`](documents): CV and supporting documents
-
-## Deployment
-
-This repository is designed for GitHub Pages. Push changes to the publishing branch configured in GitHub Pages to update the live site.
+Then open <http://127.0.0.1:8000>.

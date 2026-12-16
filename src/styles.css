@@ -1,0 +1,205 @@
+@import "tailwindcss" source(none);
+@source "./*.ts";
+@source "../index.html";
+
+@font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --color-deep: #355872;
+    --color-steel: #7aaace;
+    --color-sky: #9cd5ff;
+    --color-paper: #f7f8f0;
+    /* Darker step of deep, for body text. */
+    --color-ink: #1b3142;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4rem;
+        interpolate-size: allow-keywords;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-steel);
+        outline-offset: 3px;
+    }
+
+    button,
+    summary {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
+    }
+
+    .section {
+        @apply py-20 md:py-28;
+    }
+
+    .heading {
+        @apply max-w-[20ch] text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance;
+    }
+
+    .subheading {
+        @apply text-xl font-bold tracking-tight;
+    }
+
+    .lede {
+        @apply mt-5 max-w-[38rem] text-lg leading-relaxed text-ink/80;
+    }
+
+    .button {
+        @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition duration-300 ease-out active:scale-[0.97];
+    }
+
+    .round-button {
+        @apply grid size-12 place-items-center rounded-full border border-deep/30 text-xl transition duration-300 hover:bg-deep hover:text-paper active:scale-95;
+    }
+
+    .toggle {
+        @apply rounded-full px-4 py-1.5 font-semibold transition-colors duration-300 aria-pressed:bg-sky aria-pressed:text-ink;
+    }
+
+    /* A popover on small screens, a plain row from md up. */
+    .menu {
+        @apply fixed inset-x-5 top-20 m-0 w-auto rounded-2xl bg-white p-3 text-lg font-semibold text-ink shadow-xl md:static md:flex md:gap-1 md:bg-transparent md:p-0 md:text-base md:shadow-none;
+
+        & a {
+            @apply block rounded-full px-4 py-2 transition-colors duration-200 hover:bg-sky/40;
+        }
+    }
+
+    .tile {
+        @apply relative grid overflow-hidden rounded-2xl bg-white transition duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgb(53_88_114/0.45)];
+
+        & img {
+            @apply transition-transform duration-700 ease-out;
+        }
+
+        &:hover img {
+            scale: 1.04;
+        }
+    }
+
+    /* Well-plate dots behind the software logos. */
+    .wells {
+        background-image: radial-gradient(circle, rgb(255 255 255 / 0.18) 32%, transparent 35%);
+        background-size: 1.75rem 1.75rem;
+        background-position: center;
+    }
+
+    .strip {
+        @apply flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6;
+        --edge: 1.25rem;
+        padding-inline: var(--edge);
+        scroll-padding-inline: var(--edge);
+        scrollbar-color: var(--color-steel) transparent;
+        scrollbar-width: thin;
+
+        @variant sm {
+            --edge: max(2rem, calc((100vw - 78rem) / 2 + 2rem));
+        }
+    }
+
+    .sheet {
+        @apply m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-ink shadow-2xl;
+
+        &::backdrop {
+            background: rgb(27 49 66 / 0.72);
+        }
+    }
+
+    details.tool {
+        &::details-content {
+            height: 0;
+            overflow: clip;
+            transition: height 0.45s var(--ease-out), content-visibility 0.45s allow-discrete;
+        }
+
+        &[open]::details-content {
+            height: auto;
+        }
+
+        & summary::-webkit-details-marker {
+            display: none;
+        }
+
+        & .plus {
+            transition: rotate 0.45s var(--ease-out);
+        }
+
+        &[open] .plus {
+            rotate: 45deg;
+        }
+    }
+
+    .reveal {
+        opacity: 0;
+        translate: 0 1.75rem;
+        transition: opacity 0.8s var(--ease-out), translate 0.8s var(--ease-out);
+
+        &.shown {
+            opacity: 1;
+            translate: none;
+        }
+    }
+
+    .rise > * {
+        animation: rise 0.9s var(--ease-out) backwards;
+    }
+
+    .rise > :nth-child(2) {
+        animation-delay: 0.12s;
+    }
+
+    .rise > :nth-child(3) {
+        animation-delay: 0.24s;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease-out);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Separate rule: browsers without this selector would drop the whole list above. */
+    ::details-content {
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        translate: none;
+    }
+}

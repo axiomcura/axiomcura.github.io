@@ -3,132 +3,143 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Erik Serrano, postdoctoral researcher in computational biology and reproducible scientific software.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Erik Serrano | Image-based profiling and open scientific software</title>
+    <meta name="description" content="Erik Serrano is a postdoctoral researcher at KTH Royal Institute of Technology who builds open-source tools for image-based profiling, including Pycytominer, CytoTable, copairs and Buscar.">
     <meta name="author" content="Erik Serrano">
-    <meta name="theme-color" content="#0f5fa8">
-    <meta property="og:title" content="Erik Serrano | Computational Biology Portfolio">
-    <meta property="og:description" content="Postdoctoral researcher at KTH Royal Institute of Technology working on image-based profiling, open science, and scientific software.">
+    <meta name="theme-color" content="#355872">
+    <meta property="og:title" content="Erik Serrano | Image-based profiling and open scientific software">
+    <meta property="og:description" content="Open-source tools that turn large microscopy screens into reproducible biological insight.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="images/profile.png">
-    <title>Erik Serrano | Computational Biology Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <meta property="og:url" content="https://axiomcura.github.io/">
+    <meta property="og:image" content="https://axiomcura.github.io/images/media/social-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="images/software-logos/buscar-logo.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="data/site.json" as="fetch" crossorigin>
+    <link rel="stylesheet" href="dist/styles.css">
+    <script type="module" src="dist/main.js"></script>
 </head>
 
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<body class="bg-paper font-sans text-ink antialiased">
+    <a class="button sr-only bg-ink text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5 focus:py-3" href="#main">Skip to content</a>
 
-    <header class="site-header">
-        <nav class="navbar" aria-label="Primary navigation">
-            <div class="container nav-inner">
-                <a class="logo" href="#" data-site-name>Erik Serrano</a>
-                <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links" data-nav-links></ul>
-            </div>
+    <header class="sticky top-0 z-40 border-b border-deep/10 bg-paper/90 backdrop-blur-md">
+        <nav class="wrap flex h-16 items-center justify-between gap-6" aria-label="Primary">
+            <a class="text-lg font-bold tracking-tight whitespace-nowrap" href="#top">Erik Serrano</a>
+            <button id="menu-button" class="button border border-deep/25 px-4 py-2 md:hidden" type="button" popovertarget="menu">Menu</button>
+            <ul id="menu" popover class="menu" data-nav></ul>
         </nav>
-
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <p class="eyebrow" data-hero-eyebrow>Postdoctoral Researcher</p>
-                    <h1 id="hero-title" data-hero-title>Erik Serrano</h1>
-                    <p class="hero-subtitle" data-hero-subtitle></p>
-                    <p class="hero-summary" data-hero-summary></p>
-                    <div class="hero-actions" data-hero-actions></div>
-                </div>
-                <div class="hero-media" aria-label="Portrait">
-                    <img data-profile-image src="images/profile.png" alt="Portrait of Erik Serrano">
-                </div>
-            </div>
-        </section>
     </header>
 
     <main id="main">
-        <section id="about" class="section">
-            <div class="container section-grid">
+        <section id="top" class="overflow-hidden bg-deep text-paper">
+            <div class="wrap grid items-center gap-12 py-14 md:py-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+                <div class="rise">
+                    <h1 class="text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1.03] font-bold tracking-[-0.035em] text-balance" data-headline></h1>
+                    <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-paper/85" data-summary></p>
+                    <div class="mt-9 flex flex-wrap gap-3">
+                        <a class="button bg-sky text-ink hover:bg-paper" href="#work">See the work</a>
+                        <a class="button border border-paper/40 hover:border-paper hover:bg-paper/10" href="#contact">Start a collaboration</a>
+                    </div>
+                </div>
+                <figure>
+                    <canvas class="aspect-[3/2] w-full" role="img" aria-label="Animation of a 384-well plate. The wells regroup into one cluster per perturbation around the DMSO controls, a line links DMSO to each cluster, and Pert 3, the closest to DMSO, is highlighted as the top candidate." data-plate></canvas>
+                    <figcaption class="mt-5 flex flex-wrap items-center justify-between gap-4 text-sm text-paper/80">
+                        <span class="max-w-md">Healthy cells with DMSO (white) are the reference. Six perturbations are tested on diseased cells, and Pert 3 ends up closest to healthy, so it is the top candidate.</span>
+                        <span class="flex items-center gap-2">
+                            <button class="toggle border border-paper/30 hover:border-paper" type="button" data-pause>Pause</button>
+                            <span class="flex rounded-full bg-ink/40 p-1" role="group" aria-label="Choose a view">
+                                <button class="toggle" type="button" data-view="plate" aria-pressed="true">Plate</button>
+                                <button class="toggle" type="button" data-view="profiles" aria-pressed="false">Profiles</button>
+                            </span>
+                        </span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="work" class="section wrap">
+            <h2 class="heading">Selected work</h2>
+            <p class="lede">Five papers on one problem: getting from microscope images to conclusions that hold up. Open any of them for the details, the code and a citation.</p>
+            <div class="mt-12 grid gap-5 lg:grid-cols-6" data-works></div>
+        </section>
+
+        <section id="toolkit" class="bg-sky/30">
+            <div class="section wrap grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+                <div class="lg:sticky lg:top-28 lg:self-start">
+                    <h2 class="heading">Which tool fits your data?</h2>
+                    <p class="lede">The four packages cover different stages of the same workflow. Start from what you already have.</p>
+                </div>
+                <div class="border-t border-deep/25" data-toolkit></div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section overflow-hidden">
+            <div class="wrap flex flex-wrap items-end justify-between gap-6">
                 <div>
-                    <p class="section-kicker">About</p>
-                    <h2 class="section-title">Computational biology, built for reuse</h2>
+                    <h2 class="heading">The science in pictures</h2>
+                    <p class="lede">Illustrations of the experiments and pipelines behind this research. Select one to enlarge it.</p>
                 </div>
-                <div class="section-body" data-about></div>
+                <div class="flex gap-2">
+                    <button class="round-button" type="button" aria-label="Previous picture" data-scroll="-1">←</button>
+                    <button class="round-button" type="button" aria-label="Next picture" data-scroll="1">→</button>
+                </div>
+            </div>
+            <div class="strip mt-12" tabindex="0" role="region" aria-label="Picture gallery" data-gallery></div>
+        </section>
+
+        <section id="about" class="bg-white">
+            <div class="section wrap">
+                <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+                    <img class="reveal aspect-[4/5] w-full max-w-md rounded-2xl object-cover" width="580" height="700" loading="lazy" data-portrait>
+                    <div class="self-center">
+                        <h2 class="heading">Computational biology, built for reuse</h2>
+                        <div class="mt-6 max-w-[40rem] space-y-4 text-lg leading-relaxed text-ink/85" data-about></div>
+                        <a class="button mt-8 bg-deep text-paper hover:bg-ink" target="_blank" rel="noopener" data-cv>Open CV (PDF)</a>
+                    </div>
+                </div>
+                <div class="mt-20 grid gap-10 md:grid-cols-3" data-focus></div>
+                <div class="mt-20 grid gap-14 lg:grid-cols-2 lg:gap-16">
+                    <div>
+                        <h3 class="subheading">Education</h3>
+                        <ul class="mt-4 divide-y divide-deep/15" data-education></ul>
+                    </div>
+                    <div>
+                        <h3 class="subheading">Skills</h3>
+                        <dl class="mt-4 divide-y divide-deep/15" data-skills></dl>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="research" class="section section-alt">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-kicker">Research</p>
-                    <h2 class="section-title">Current Focus</h2>
-                </div>
-                <div class="focus-grid" data-focus-areas></div>
-            </div>
-        </section>
-
-        <section id="software" class="section">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-kicker">Software</p>
-                    <h2 class="section-title">Open-Source Contributions</h2>
-                    <p class="section-description" data-software-description></p>
-                </div>
-                <div class="card-grid" data-software></div>
-            </div>
-        </section>
-
-        <section id="publications" class="section section-alt">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-kicker">Publications</p>
-                    <h2 class="section-title">Selected Work</h2>
-                </div>
-                <div class="publication-list" data-publications></div>
-                <div class="publication-actions" data-publication-links></div>
-            </div>
-        </section>
-
-        <section id="skills" class="section">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-kicker">Skills</p>
-                    <h2 class="section-title">Technical Strengths</h2>
-                </div>
-                <div class="skill-grid" data-skills></div>
-            </div>
-        </section>
-
-        <section id="education" class="section section-alt">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="section-kicker">Education</p>
-                    <h2 class="section-title">Academic Background</h2>
-                </div>
-                <div class="timeline" data-education></div>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact-section">
-            <div class="container contact-panel">
+        <section id="contact" class="bg-deep text-paper">
+            <div class="section wrap grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
                 <div>
-                    <p class="section-kicker">Contact</p>
-                    <h2 class="section-title">Collaborate or Connect</h2>
-                    <p class="contact-copy" data-contact-copy></p>
+                    <h2 class="heading">Have a screen, a dataset or an idea?</h2>
+                    <p class="mt-5 max-w-[38rem] text-lg leading-relaxed text-paper/85" data-contact-copy></p>
+                    <div class="mt-9 flex flex-wrap gap-3" data-contact-links></div>
                 </div>
-                <div class="contact-actions" data-contact-actions></div>
+                <div>
+                    <h3 class="subheading">Helpful to include in a first message</h3>
+                    <ul class="mt-4 divide-y divide-paper/20 border-y border-paper/20" data-contact-include></ul>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
+    <footer class="bg-ink text-paper/80">
+        <div class="wrap flex flex-wrap justify-between gap-4 py-8 text-sm">
             <p data-footer></p>
-            <a href="#" aria-label="Back to top">Back to top</a>
+            <a class="underline-offset-4 hover:underline" href="#top">Back to top</a>
         </div>
     </footer>
+
+    <dialog class="sheet" aria-labelledby="sheet-title" data-dialog></dialog>
+
+    <noscript>
+        <p class="wrap py-8">This page needs JavaScript. You can also find Erik on <a class="underline" href="https://github.com/axiomcura">GitHub</a> and <a class="underline" href="https://orcid.org/0000-0003-4188-9080">ORCID</a>.</p>
+    </noscript>
 </body>
 
 </html>

@@ -1,0 +1,14 @@
+{
+  "name": "axiomcura.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node check.mjs && tsc && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

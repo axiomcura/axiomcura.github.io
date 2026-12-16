@@ -1,32 +1,20 @@
 {
-  "meta": {
-    "title": "Erik Serrano | Computational Biology Portfolio",
-    "description": "Erik Serrano is a postdoctoral researcher at KTH Royal Institute of Technology using computational tools to understand biology through image-based profiling, reproducible scientific software, and open science."
-  },
   "navigation": [
+    {
+      "label": "Work",
+      "url": "#work"
+    },
+    {
+      "label": "Toolkit",
+      "url": "#toolkit"
+    },
+    {
+      "label": "Gallery",
+      "url": "#gallery"
+    },
     {
       "label": "About",
       "url": "#about"
-    },
-    {
-      "label": "Research",
-      "url": "#research"
-    },
-    {
-      "label": "Software",
-      "url": "#software"
-    },
-    {
-      "label": "Publications",
-      "url": "#publications"
-    },
-    {
-      "label": "Skills",
-      "url": "#skills"
-    },
-    {
-      "label": "Education",
-      "url": "#education"
     },
     {
       "label": "Contact",
@@ -35,166 +23,285 @@
   ],
   "profile": {
     "name": "Erik Serrano",
-    "role": "Postdoctoral Researcher",
-    "institution": "KTH Royal Institute of Technology",
-    "location": "Stockholm, Sweden",
-    "tagline": "Computational biologist and scientific software developer focused on image-based profiling.",
-    "summary": "I use computational tools to understand biology and build reproducible, open-source software that helps researchers turn large-scale cellular imaging experiments into interpretable biological insight.",
+    "headline": "I build open tools that read biology from cell images.",
+    "summary": "I'm Erik Serrano, a postdoctoral researcher at KTH Royal Institute of Technology in Stockholm. I work on image-based profiling: turning large microscopy screens into measurements that other scientists can compare, reproduce and interpret.",
     "image": {
-      "src": "images/profile.png",
-      "alt": "Portrait of Erik Serrano"
+      "src": "images/portrait.webp",
+      "alt": "Erik Serrano sitting in front of a weathered wooden door, smiling"
     },
-    "primaryAction": {
-      "label": "View Publications",
-      "url": "#publications"
+    "cv": "documents/Erik-Serrano-CV-September-2025.pdf"
+  },
+  "works": [
+    {
+      "id": "pycytominer",
+      "name": "Pycytominer",
+      "type": "Software",
+      "layout": "wide",
+      "tone": "sky",
+      "image": "images/software-logos/Pycytominer-logo.svg",
+      "title": "Reproducible image-based profiling with Pycytominer",
+      "authors": [
+        "Serrano, Erik",
+        "Chandrasekaran, Srinivas Niranj",
+        "Bunten, Dave",
+        "Brewer, Kenneth I.",
+        "Tomkinson, Jenna",
+        "Kern, Roshan",
+        "Bornholdt, Michael",
+        "Fleming, Stephen J.",
+        "Pei, Ruifan",
+        "Arevalo, John",
+        "Tsang, Hillary",
+        "Rubinetti, Vincent",
+        "Tromans-Coia, Callum",
+        "Becker, Tim",
+        "Weisbart, Erin",
+        "Bunne, Charlotte",
+        "Kalinin, Alexandr A.",
+        "Senft, Rebecca",
+        "Taylor, Stephen J.",
+        "Jamali, Nasim",
+        "Adeboye, Adeniyi",
+        "Abbasi, Hamdah Shafqat",
+        "Goodman, Allen",
+        "Caicedo, Juan C.",
+        "Carpenter, Anne E.",
+        "Cimini, Beth A.",
+        "Singh, Shantanu",
+        "Way, Gregory P."
+      ],
+      "journal": "Nature Methods",
+      "year": 2025,
+      "volume": "22",
+      "number": "4",
+      "pages": "677-680",
+      "doi": "10.1038/s41592-025-02611-8",
+      "summary": "A Python package that turns raw cell morphology features into profiles ready for analysis.",
+      "description": "Microscopy screens produce thousands of morphology features that need careful processing before they mean anything. Pycytominer gives each step one simple, tested interface, so a profiling pipeline can be rerun and shared.",
+      "points": [
+        "Aggregates, annotates and normalizes features, selects the informative ones and builds consensus profiles",
+        "Works with features from CellProfiler and from deep learning models such as DeepProfiler",
+        "Feeds directly into machine learning and statistical testing"
+      ],
+      "install": "pip install pycytominer",
+      "github": "https://github.com/cytomining/pycytominer",
+      "docs": "https://pycytominer.readthedocs.io/en/latest/"
     },
-    "secondaryAction": {
-      "label": "Download CV",
-      "url": "documents/Erik-Serrano-CV-September-2025.pdf",
-      "external": true
+    {
+      "id": "copairs",
+      "name": "copairs",
+      "type": "Method",
+      "layout": "tall",
+      "tone": "deep",
+      "image": "images/software-logos/Copairs-mAP-logo.png",
+      "title": "A versatile information retrieval framework for evaluating profile strength and similarity",
+      "authors": [
+        "Kalinin, Alexandr A.",
+        "Arevalo, John",
+        "Serrano, Erik",
+        "Vulliard, Loan",
+        "Tsang, Hillary",
+        "Bornholdt, Michael",
+        "Muñoz, Alán F.",
+        "Sivagurunathan, Suganya",
+        "Rajwa, Bartek",
+        "Carpenter, Anne E.",
+        "Way, Gregory P.",
+        "Singh, Shantanu"
+      ],
+      "journal": "Nature Communications",
+      "year": 2025,
+      "volume": "16",
+      "number": "1",
+      "pages": "5181",
+      "doi": "10.1038/s41467-025-60306-2",
+      "summary": "One statistic, mean average precision, for how strong and how similar profiles are.",
+      "description": "High-dimensional profiles are hard to judge: is this sample really different from its controls, and do related perturbations look alike? This framework answers both with mean average precision (mAP), a single data-driven metric.",
+      "points": [
+        "Measures phenotypic activity against controls and consistency within groups",
+        "Tested on image, protein and mRNA profiles",
+        "Covers CRISPR, gene overexpression and small-molecule perturbations, in single-cell and bulk data"
+      ],
+      "install": "pip install copairs",
+      "github": "https://github.com/cytomining/copairs",
+      "docs": "https://cytomining.github.io/copairs/"
+    },
+    {
+      "id": "review",
+      "name": "Field review",
+      "type": "Review",
+      "layout": "wide",
+      "tone": "photo",
+      "image": "images/media/image-based-profiling-overview.webp",
+      "title": "Progress and new challenges in image-based profiling",
+      "authors": [
+        "Serrano, Erik",
+        "Peters, John",
+        "Wagner, Jesko",
+        "Graham, Rebecca E.",
+        "Chen, Zhenghao",
+        "Feng, Brian Y.",
+        "Miranda, Gisele",
+        "Kalinin, Alexandr A.",
+        "Vulliard, Loan",
+        "Tomkinson, Jenna",
+        "Mattson, Cameron",
+        "Lippincott, Michael J.",
+        "Kang, Ziqi",
+        "Sitani, Divya",
+        "Bunten, Dave",
+        "Seal, Srijit",
+        "Carragher, Neil O.",
+        "Carpenter, Anne E.",
+        "Singh, Shantanu",
+        "Marin Zapata, Paula A.",
+        "Caicedo, Juan C.",
+        "Way, Gregory P."
+      ],
+      "journal": "Molecular Systems Biology",
+      "year": 2026,
+      "volume": "22",
+      "number": "5",
+      "pages": "624-658",
+      "doi": "10.1038/s44320-026-00197-7",
+      "summary": "A roadmap of the computational side of the field: what works, what deep learning changed, and what is still unsolved.",
+      "description": "Image-based profiling has changed how cell phenotypes are studied for over two decades. This review follows its computational methods from feature extraction to normalization and batch correction, then sets out the open problems.",
+      "points": [
+        "How deep learning, single-cell analysis and better similarity metrics reshaped the field",
+        "New modalities: optical pooled screening, temporal imaging and 3D organoids",
+        "Open challenges in quality control, temporal and 3D data, and interpreting features"
+      ]
+    },
+    {
+      "id": "cytotable",
+      "name": "CytoTable",
+      "type": "Software",
+      "layout": "tall",
+      "tone": "steel",
+      "image": "images/software-logos/CytoTable-logo.svg",
+      "title": "Scalable data harmonization for single-cell image-based profiling with CytoTable",
+      "authors": [
+        "Bunten, Dave",
+        "Tomkinson, Jenna",
+        "Serrano, Erik",
+        "Lippincott, Michael J.",
+        "Brewer, Kenneth I.",
+        "Rubinetti, Vincent",
+        "Alquaddoomi, Faisal",
+        "Way, Gregory P."
+      ],
+      "journal": "Patterns",
+      "year": 2026,
+      "volume": "7",
+      "number": "5",
+      "pages": "101514",
+      "doi": "10.1016/j.patter.2026.101514",
+      "summary": "Converts the output of different image analysis tools into one consistent format, at scale.",
+      "description": "Single-cell data from image analysis tools arrives with inconsistent schemas, slow file formats and undocumented relationships. CytoTable harmonizes it, so analysis starts with the biology and not with file wrangling.",
+      "points": [
+        "Reads CellProfiler, cytominer-database, DeepProfiler and IN Carta output",
+        "Writes Parquet or AnnData with a documented data model",
+        "Prepares data for Pycytominer and the wider Cytomining ecosystem"
+      ],
+      "install": "pip install cytotable",
+      "github": "https://github.com/cytomining/CytoTable",
+      "docs": "https://cytomining.github.io/CytoTable/"
+    },
+    {
+      "id": "buscar",
+      "name": "Buscar",
+      "type": "Method",
+      "layout": "wide",
+      "tone": "ink",
+      "image": "images/software-logos/buscar-logo.svg",
+      "title": "Single-cell hit calling in high-content imaging screens with Buscar",
+      "authors": [
+        "Serrano, Erik",
+        "Li, Wei-shan",
+        "Way, Gregory P."
+      ],
+      "journal": "bioRxiv",
+      "year": 2026,
+      "doi": "10.64898/2026.04.15.718737",
+      "preprint": true,
+      "summary": "Finds hits in drug and genetic screens from whole single-cell populations, not well averages.",
+      "description": "Averaging the cells in a well hides subpopulations and subtle effects. Buscar compares a reference state, such as diseased cells, with a target state, such as healthy cells, then scores every perturbation on how well it moves cells between them.",
+      "points": [
+        "Separate scores for efficacy and for off-target effects",
+        "Applied to cardiac fibroblasts from patients with heart failure",
+        "Evaluated on the MitoCheck and CPJUMP1 datasets"
+      ],
+      "install": "pip install buscar",
+      "github": "https://github.com/WayScience/buscar"
     }
-  },
-  "about": {
-    "paragraphs": [
-      "I am a postdoctoral researcher at KTH Royal Institute of Technology in Sweden, working at the intersection of computational biology, image-based profiling, and open-source scientific software.",
-      "My research centers on using computational tools to understand cellular biology from high-dimensional morphology data. I care deeply about software that is transparent, scalable, easy to use, and useful to other scientists long after a single project ends.",
-      "Before joining KTH, I completed doctoral training in Computational Bioscience at the University of Colorado Anschutz Medical Campus, where I contributed to open tools for cytomining and large-scale biological data analysis."
-    ],
-    "details": [
-      {
-        "label": "Current role",
-        "value": "Postdoctoral Researcher"
-      },
-      {
-        "label": "Institution",
-        "value": "KTH Royal Institute of Technology"
-      },
-      {
-        "label": "Location",
-        "value": "Stockholm, Sweden"
-      },
-      {
-        "label": "Focus",
-        "value": "Computational biology and scientific software"
-      }
-    ]
-  },
+  ],
+  "toolkit": [
+    {
+      "work": "cytotable",
+      "logo": "images/software-logos/CytoTable-logo.svg",
+      "have": "Raw output from CellProfiler or another image analysis tool",
+      "input": "CellProfiler CSV or SQLite, DeepProfiler NPZ, IN Carta exports",
+      "output": "One harmonized single-cell table, as Parquet or AnnData"
+    },
+    {
+      "work": "pycytominer",
+      "logo": "images/software-logos/Pycytominer-logo.svg",
+      "have": "Single-cell features that need to become profiles",
+      "input": "Morphology features and your plate metadata",
+      "output": "Annotated, normalized, feature-selected profiles"
+    },
+    {
+      "work": "copairs",
+      "logo": "images/software-logos/Copairs-mAP-logo.png",
+      "have": "Profiles, and doubts about how much signal they carry",
+      "input": "Any high-dimensional profiles with metadata",
+      "output": "mAP scores for phenotypic activity and consistency"
+    },
+    {
+      "work": "buscar",
+      "logo": "images/software-logos/buscar-logo.svg",
+      "have": "A single-cell screen that needs a ranked list of hits",
+      "input": "Single-cell profiles and two reference populations",
+      "output": "An efficacy and a specificity score for every perturbation"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "images/media/image-based-profiling-overview.webp",
+      "title": "Cell Painting to insight",
+      "caption": "Stained cells become numerical features, and features become phenotypes that can be compared.",
+      "alt": "Illustration of Cell Painting images passing through a software and deep learning pipeline to clusters of phenotypes"
+    },
+    {
+      "src": "images/media/image-based-profiling-hcs.webp",
+      "title": "High-content screening",
+      "caption": "Multi-well plates are imaged automatically, then segmented, measured, normalized and profiled.",
+      "alt": "Illustration of a multi-well plate under a microscope, a four-step profiling pipeline, and the resulting morphological fingerprints"
+    },
+    {
+      "src": "images/media/spheroid-imaging.webp",
+      "title": "Into three dimensions",
+      "caption": "Spheroids add depth: optical sections are rebuilt into volumes and measured in 3D.",
+      "alt": "Illustration of a tumor spheroid imaged in optical sections, segmented in 3D and analyzed by shape and drug penetration"
+    }
+  ],
+  "about": [
+    "I'm a postdoctoral researcher at KTH Royal Institute of Technology in Stockholm. I use computational methods to study cell biology through microscopy images.",
+    "Most of my work is software. I build tools that process and analyze image-based profiles, and I work on methods that learn useful representations from 2D and 3D microscopy images. I want these approaches to be easy to pick up, so that researchers can get from complex imaging data to biological insight without fighting their tools.",
+    "Before KTH, I did my PhD in Computational Bioscience at the University of Colorado Anschutz Medical Campus, where I built and contributed to open-source tools for image-based profiling. Open science is still at the center of how I work: I want the software I write to be transparent and accessible, so other researchers can use it and build on it."
+  ],
   "focusAreas": [
     {
-      "label": "Image-based profiling",
       "title": "Cellular morphology at scale",
       "description": "Developing computational approaches that make large high-content imaging datasets easier to analyze, compare, and interpret biologically."
     },
     {
-      "label": "Reproducibility",
       "title": "Open scientific software",
       "description": "Building open-source, documented, tested, and easy-to-use tools for collaborative computational biology research."
     },
     {
-      "label": "Data systems",
       "title": "Harmonized biological data",
       "description": "Designing scalable approaches for transforming single-cell and profiling data into reliable research-ready formats."
-    }
-  ],
-  "software": {
-    "description": "Open-source, easy-to-use tools and contributions supporting image-based profiling, cytomining, and biological data analysis.",
-    "items": [
-      {
-        "name": "pycytominer",
-        "description": "Efficient processing of high-dimensional readouts from high-throughput cell experiments.",
-        "logo": "images/software-logos/Pycytominer-logo.svg",
-        "links": [
-          {
-            "label": "DOI",
-            "url": "https://doi.org/10.1038/s41592-025-02611-8",
-            "external": true
-          },
-          {
-            "label": "GitHub",
-            "url": "https://github.com/cytomining/pycytominer",
-            "external": true
-          }
-        ]
-      },
-      {
-        "name": "Copairs-mAP",
-        "description": "A versatile information retrieval framework for evaluating profile strength and similarity.",
-        "logo": "images/software-logos/Copairs-mAP-logo.png",
-        "links": [
-          {
-            "label": "DOI",
-            "url": "https://doi.org/10.1038/s41467-025-60306-2",
-            "external": true
-          },
-          {
-            "label": "GitHub",
-            "url": "https://github.com/cytomining/copairs",
-            "external": true
-          }
-        ]
-      },
-      {
-        "name": "CytoTable",
-        "description": "Scalable data harmonization for single-cell image-based profiling.",
-        "logo": "images/software-logos/CytoTable-logo.svg",
-        "links": [
-          {
-            "label": "DOI",
-            "url": "https://doi.org/10.1016/j.patter.2026.101514",
-            "external": true
-          },
-          {
-            "label": "GitHub",
-            "url": "https://github.com/cytomining/CytoTable",
-            "external": true
-          }
-        ]
-      },
-      {
-        "name": "Buscar",
-        "description": "Framework that leverages single-cell image-based profiles to identify hits in high-content drug screens.",
-        "logo": "images/software-logos/buscar-logo.svg",
-        "links": [
-          {
-            "label": "GitHub",
-            "url": "https://github.com/WayScience/buscar",
-            "external": true
-          }
-        ]
-      }
-    ]
-  },
-  "publications": [
-    {
-      "title": "Progress and new challenges in image-based profiling",
-      "authors": "Serrano, E., Peters, J., Wagner, J., Graham, R. E., Chen, Z., Feng, B., Miranda, G., Kalinin, A. A., Vulliard, L., Tomkinson, J., Mattson, C., Lippincott, M. J., Kang, Z., Sitani, D., Bunten, D., Seal, S., Carragher, N. O., Carpenter, A. E., Singh, S., and Way, G. P.",
-      "venue": "Molecular Systems Biology, 22, 624-658, 2026",
-      "url": "https://link.springer.com/article/10.1038/s44320-026-00197-7"
-    },
-    {
-      "title": "Reproducible image-based profiling with Pycytominer",
-      "authors": "Serrano, E., Chandrasekaran, S. N., Bunten, D., Brewer, K. I., Tomkinson, J., Kern, R., Bornholdt, M., Fleming, S. J., Pei, R., Arevalo, J., Tsang, H., Rubinetti, V., Tromans-Coia, C., Becker, T., Weisbart, E., Bunne, C., Kalinin, A. A., Senft, R., Taylor, S. J., and Way, G. P.",
-      "venue": "Nature Methods, 22(4), 677-680, 2025",
-      "url": "https://www.nature.com/articles/s41592-025-02611-8"
-    },
-    {
-      "title": "A versatile information retrieval framework for evaluating profile strength and similarity",
-      "authors": "Kalinin, A. A., Arevalo, J., Serrano, E., Vulliard, L., Tsang, H., Bornholdt, M., Munoz, A. F., Sivagurunathan, S., Rajwa, B., Carpenter, A. E., Way, G. P., and Singh, S.",
-      "venue": "Nature Communications, 16(1), 5181, 2025",
-      "url": "https://www.nature.com/articles/s41467-025-60306-2"
-    },
-    {
-      "title": "Scalable data harmonization for single-cell image-based profiling with CytoTable",
-      "authors": "Bunten, D., Tomkinson, J., Serrano, E., Lippincott, M. J., Brewer, K. I., Rubinetti, V., Alquaddoomi, F., and Way, G. P.",
-      "venue": "Patterns, 7(5), 101514, 2026",
-      "url": "https://www.cell.com/patterns/fulltext/S2666-3899(26)00023-1"
-    }
-  ],
-  "publicationLinks": [
-    {
-      "label": "Google Scholar",
-      "url": "https://scholar.google.com/scholar?q=Erik+Serrano+pycytominer+image-based+profiling",
-      "external": true
     }
   ],
   "skills": [
@@ -266,26 +373,32 @@
       "degree": "BS, Biology; Minor in Chemistry",
       "location": "Northridge, California",
       "dates": "2017-2020"
-    },
-    {
-      "institution": "Los Angeles Valley College",
-      "degree": "AS, Health Sciences",
-      "location": "Valley Glen, California",
-      "dates": "2012-2017"
     }
   ],
   "contact": {
     "copy": "I am open to conversations about computational biology, image-based profiling, open-source software, postdoctoral collaborations, and research opportunities.",
+    "include": [
+      "The assay and imaging setup you use",
+      "What data you have, and in which format",
+      "The biological question behind it",
+      "Your timeline"
+    ],
     "links": [
       {
         "label": "GitHub",
-        "url": "https://github.com/axiomcura",
-        "external": true
+        "url": "https://github.com/axiomcura"
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/erik-serrano-0673a2133/",
-        "external": true
+        "url": "https://www.linkedin.com/in/erik-serrano-0673a2133/"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0000-0003-4188-9080"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=3A1fCXkAAAAJ&hl=en"
       }
     ]
   }
