@@ -15,4 +15,9 @@ for (const work of site.works) {
     assert(/^10\.\d+\//.test(work.doi), `Bad DOI in "${work.id}"`);
     assert(work.authors.every((a) => a.includes(', ')), `Authors in "${work.id}" must be "Family, Given"`);
 }
-console.log('data/site.json is valid');
+for (const post of JSON.parse(readFileSync('blogs/posts.json', 'utf8'))) {
+    assert(existsSync(`blogs/${post.file}`), `Missing post: blogs/${post.file}`);
+    assert(!post.image || (existsSync(post.image) && post.imageAlt), `Post "${post.file}" image is missing, or has no imageAlt`);
+    assert(post.title && post.summary && /^\d{4}-\d{2}-\d{2}$/.test(post.date), `Post "${post.file}" needs a title, a summary and a date as YYYY-MM-DD`);
+}
+console.log('data/site.json and blogs/posts.json are valid');

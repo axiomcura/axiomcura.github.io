@@ -19,6 +19,10 @@
     {
       "label": "Contact",
       "url": "#contact"
+    },
+    {
+      "label": "The AxiomTimes",
+      "url": "blog.html"
     }
   ],
   "profile": {
@@ -268,21 +272,27 @@
   "gallery": [
     {
       "src": "images/media/image-based-profiling-overview.webp",
-      "title": "Cell Painting to insight",
-      "caption": "Stained cells become numerical features, and features become phenotypes that can be compared.",
+      "title": "From Cell Painting to insight",
+      "caption": "I turn stained cells into numbers. My tools extract features from Cell Painting images and build profiles that reveal and compare phenotypes.",
       "alt": "Illustration of Cell Painting images passing through a software and deep learning pipeline to clusters of phenotypes"
     },
     {
       "src": "images/media/image-based-profiling-hcs.webp",
-      "title": "High-content screening",
-      "caption": "Multi-well plates are imaged automatically, then segmented, measured, normalized and profiled.",
+      "title": "Scaling up high-content screens",
+      "caption": "I build pipelines that take thousands of imaged wells through segmentation, measurement, normalization and profiling, so every plate gets the same reproducible treatment.",
       "alt": "Illustration of a multi-well plate under a microscope, a four-step profiling pipeline, and the resulting morphological fingerprints"
     },
     {
       "src": "images/media/spheroid-imaging.webp",
-      "title": "Into three dimensions",
-      "caption": "Spheroids add depth: optical sections are rebuilt into volumes and measured in 3D.",
+      "title": "Taking profiling into 3D",
+      "caption": "I develop methods for spheroids and organoids: I rebuild optical sections into volumes and measure cells in three dimensions.",
       "alt": "Illustration of a tumor spheroid imaged in optical sections, segmented in 3D and analyzed by shape and drug penetration"
+    },
+    {
+      "src": "images/media/image-based-profiling-workflow.webp",
+      "title": "Two roads to a profile",
+      "caption": "I work on both roads from image to profile: hand-crafted features from classic image analysis, and embeddings from deep learning models. I bring both to the same downstream biology.",
+      "alt": "Illustration of a bioimage analysis pipeline: 2D, time-lapse, 3D, brightfield and Cell Painting images are preprocessed, then analyzed either by illumination correction, segmentation and hand-crafted feature extraction, or by deep learning models on whole images and single-cell crops, giving feature matrices and embeddings used for phenotypic clustering and drug discovery"
     }
   ],
   "about": [

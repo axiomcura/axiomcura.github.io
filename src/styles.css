@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "./*.ts";
 @source "../index.html";
+@source "../blog.html";
 
 @font-face {
     font-family: "Schibsted Grotesk";
@@ -18,6 +19,11 @@
     /* Darker step of deep, for body text. */
     --color-ink: #1b3142;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* The AxiomTimes (blog.html). */
+    --font-serif: "Times New Roman", Times, serif;
+    --color-newsprint: #faf9f5;
+    --color-newsink: #1c1b19;
+    --color-newsred: #9b2c1f;
 }
 
 @layer base {
@@ -165,6 +171,82 @@
 
     .rise > :nth-child(3) {
         animation-delay: 0.24s;
+    }
+}
+
+/* The AxiomTimes: newspaper styling for the HTML rendered from Markdown posts. */
+@layer components {
+    .news-body > p:first-child::first-letter {
+        float: left;
+        padding: 0.06em 0.1em 0 0;
+        font-size: 4.4em;
+        font-weight: 700;
+        line-height: 0.8;
+    }
+
+    .news-body {
+        @apply mt-10 text-[1.25rem] leading-[1.7];
+
+        & :where(p, ul, ol, pre, blockquote, table, img) {
+            @apply mt-5;
+        }
+
+        & h2 {
+            @apply mt-12 border-t border-newsink pt-3 text-3xl leading-tight font-bold;
+        }
+
+        & h3 {
+            @apply mt-8 text-xl font-bold;
+        }
+
+        & ul {
+            @apply list-disc pl-6;
+        }
+
+        & ol {
+            @apply list-decimal pl-6;
+        }
+
+        & li + li {
+            @apply mt-2;
+        }
+
+        & a {
+            @apply underline decoration-newsred decoration-2 underline-offset-4;
+        }
+
+        /* Blockquotes become pull quotes. */
+        & blockquote {
+            @apply my-10 border-l-4 border-newsred pl-6 text-[1.6rem] leading-snug italic;
+        }
+
+        & img {
+            @apply w-full rounded-lg;
+        }
+
+        & code {
+            @apply rounded bg-newsink/10 px-1 font-mono text-[0.85em];
+        }
+
+        & pre {
+            @apply overflow-x-auto bg-newsink p-5 text-sm leading-relaxed text-newsprint;
+
+            & code {
+                @apply bg-transparent p-0 text-inherit;
+            }
+        }
+
+        & table {
+            @apply w-full border-collapse font-sans text-base;
+        }
+
+        & :where(th, td) {
+            @apply border-b border-newsink/30 py-2 pr-4 text-left;
+        }
+
+        & hr {
+            @apply my-10 border-newsink/40;
+        }
     }
 }
 

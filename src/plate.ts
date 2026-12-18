@@ -4,15 +4,18 @@ const COLUMNS = 24;
 const DMSO_COLUMNS = [0, 1, 22, 23];
 // DMSO first, then the perturbations. Positions are fractions of the canvas.
 // The perturbation that lands closest to DMSO is highlighted as the candidate.
+// cellX and cellY place a crop of a typical cell from that group beside its cluster.
 const GROUPS = [
-    { label: 'DMSO', color: '#f7f8f0', x: 0.5, y: 0.5 },
-    { label: 'Pert 1', color: '#7aaace', x: 0.17, y: 0.24 },
-    { label: 'Pert 2', color: '#8fd6b4', x: 0.47, y: 0.13 },
-    { label: 'Pert 3', color: '#9cd5ff', x: 0.66, y: 0.36 },
-    { label: 'Pert 4', color: '#f2c46d', x: 0.845, y: 0.69 },
-    { label: 'Pert 5', color: '#f4a28c', x: 0.46, y: 0.85 },
-    { label: 'Pert 6', color: '#c3a6f0', x: 0.21, y: 0.75 },
+    { label: 'DMSO', color: '#f7f8f0', x: 0.5, y: 0.5, cellX: 0.34, cellY: 0.5 },
+    { label: 'Pert 1', color: '#7aaace', x: 0.17, y: 0.24, cellX: 0.07, cellY: 0.42 },
+    { label: 'Pert 2', color: '#8fd6b4', x: 0.47, y: 0.13, cellX: 0.32, cellY: 0.12 },
+    { label: 'Pert 3', color: '#9cd5ff', x: 0.66, y: 0.36, cellX: 0.86, cellY: 0.3 },
+    { label: 'Pert 4', color: '#f2c46d', x: 0.845, y: 0.69, cellX: 0.925, cellY: 0.88 },
+    { label: 'Pert 5', color: '#f4a28c', x: 0.46, y: 0.85, cellX: 0.62, cellY: 0.88 },
+    { label: 'Pert 6', color: '#c3a6f0', x: 0.21, y: 0.75, cellX: 0.075, cellY: 0.88 },
 ];
+// Width of a cell crop, as a fraction of the canvas width.
+const CROP = 0.13;
 const SPREAD = 0.038;
 const MOVE = 1500;
 const STAGGER = 700;
@@ -22,6 +25,8 @@ const TOTAL = MOVE + STAGGER + LINES + HIGHLIGHT;
 const HOLD = 3000;
 const INK = '#1b3142';
 const ACCENT = '#9cd5ff';
+// The panel the plate sits on (deep in the site palette); crops are backed with it so lines do not show through dimmed ones.
+const BACKGROUND = '#355872';
 
 // Seeded, so every visit draws the same picture.
 let seed = 384;
@@ -57,6 +62,8 @@ export function setupPlate(canvas: HTMLCanvasElement, buttons: HTMLButtonElement
     let last = 0;
     let frame = 0;
     let timer = 0;
+    // Pages using the plate sit at the site root, so this path works for all of them.
+    const crops = GROUPS.map(({ label }) => Object.assign(new Image(), { src: `images/cell-crops/${label.replace(' ', '')}-cell.webp` }));
 
     const draw = () => {
         const { width, height } = canvas;
@@ -88,11 +95,23 @@ export function setupPlate(canvas: HTMLCanvasElement, buttons: HTMLButtonElement
             context.stroke();
         };
         perts.forEach((group) => line(group, 0.5 * lines * (group === candidate ? 1 : 1 - 0.5 * spot), dmso!.color, cell * 0.06));
+        // A dimmer factor for the groups that are neither the reference nor the candidate.
+        const dim = (group: typeof dmso) => (group === candidate || group === dmso ? 1 : 1 - 0.55 * spot);
+        const crop = CROP * width;
+        GROUPS.forEach((group) => {
+            context.globalAlpha = 0.6 * lines * dim(group);
+            context.strokeStyle = group.color;
+            context.lineWidth = cell * 0.05;
+            context.beginPath();
+            context.moveTo(group.x * width, group.y * height);
+            context.lineTo(group.cellX * width, group.cellY * height);
+            context.stroke();
+        });
         line(candidate, spot, ACCENT, cell * 0.12);
 
         for (const well of wells) {
             const t = ease(progress((clock - well.delay) / MOVE));
-            context.globalAlpha = 0.92 * (well.group === candidate || well.group === dmso ? 1 : 1 - 0.55 * spot);
+            context.globalAlpha = 0.92 * dim(well.group);
             context.fillStyle = well.group.color;
             context.beginPath();
             context.arc(
@@ -104,6 +123,29 @@ export function setupPlate(canvas: HTMLCanvasElement, buttons: HTMLButtonElement
             );
             context.fill();
         }
+
+        GROUPS.forEach((group, i) => {
+            const image = crops[i]!;
+            if (!image.naturalWidth) return;
+            const left = group.cellX * width - crop / 2;
+            const top = group.cellY * height - crop / 2;
+            context.save();
+            context.beginPath();
+            context.roundRect(left, top, crop, crop, cell * 0.3);
+            context.clip();
+            context.globalAlpha = lines;
+            context.fillStyle = BACKGROUND;
+            context.fillRect(left, top, crop, crop);
+            context.globalAlpha = lines * dim(group);
+            context.drawImage(image, left, top, crop, crop);
+            context.restore();
+            context.globalAlpha = lines * dim(group);
+            context.strokeStyle = group.color;
+            context.lineWidth = cell * (group === candidate ? 0.1 + 0.08 * spot : 0.1);
+            context.beginPath();
+            context.roundRect(left, top, crop, crop, cell * 0.3);
+            context.stroke();
+        });
 
         context.globalAlpha = spot;
         context.strokeStyle = ACCENT;
@@ -176,6 +218,7 @@ export function setupPlate(canvas: HTMLCanvasElement, buttons: HTMLButtonElement
         else if (value) schedule();
     };
 
+    crops.forEach((image) => image.addEventListener('load', draw));
     new ResizeObserver(() => {
         canvas.width = canvas.clientWidth * devicePixelRatio;
         canvas.height = canvas.clientHeight * devicePixelRatio;

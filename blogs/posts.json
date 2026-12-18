@@ -1,0 +1,11 @@
+[
+  {
+    "file": "welcome-to-the-axiomtimes.md",
+    "title": "Welcome to The AxiomTimes",
+    "date": "2026-12-18",
+    "section": "Editor's note",
+    "summary": "A new home for notes on image-based profiling: the methods, the software and the questions that do not fit in a paper.",
+    "image": "images/media/image-based-profiling-workflow.webp",
+    "imageAlt": "Illustration of two image analysis workflows, hand-crafted features and deep learning embeddings, leading from microscopy images to phenotypic profiles"
+  }
+]
